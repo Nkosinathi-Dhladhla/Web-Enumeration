@@ -51,4 +51,4 @@ The first step when doing a ctf is collecting information about the Subdomains, 
 - ffuf -w numbers.txt:FUZZ -u http://cyberryan.local/search.php?secret=FUZZ fs 120
 
 ## POST Parameter Fuzzing
-We will finish it off tomorrow! You ended the video at 18:20
+ffuf -w /usr/share/wordlists/seclists/Discovery/web-Content/burp-parameter-names.txt:FUZZ -u 'http://link/login.php' -x POST -d 'FUZZ=key' -H 'Content-Type: application/x-www-form-urlencoded' -fs xxx
