@@ -16,10 +16,13 @@ The first step when doing a ctf is collecting information about the Subdomains, 
 - directory-list-2.3-medium.txt
 - directory-list-2.3-big.txt
 - E.g: ffuf -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ -u 'http://link.com/FUZZ.php' -ic **side note. You dont always have to add .php after FUZZ because you might miss important results. And you can test an IP address in the link. This is why it is important to start by finding the web extension as we did in step one, so that when you do this step you can test it with the web extension (in this case .php) and without the web extension
+  
 ### Common wordlists:
 - usr/share/wordlists/dirb/big.txt
 - usr/share/wordlists/dirb/common.txt
 - usr/share/wordlists/dirb/small.txt
+
+- you could use the following example: -w /usr/share/wordlists/dirb/common.txt:FUZZ -u ‘http://10.112.191.229/FUZZ -e .html,.php,.txt,.js
 
 ## Recursive Fuzzing
 - If we are dealing with a web application with multiple subdirectories and multiple pages in the subdirectories, we can use the recursion flag to recursively fuzz those discovered subdirectories for more pages. In simpler terms, recursion means after finding a directory, automatically scan inside that directory for more directories and files.
